@@ -194,6 +194,9 @@ configure_seb(){
   [[ -n "$db_password" ]] || db_password="$(openssl rand -hex 32)"
 
   # Preserve the upstream .env before modifying it.
+  # Apply restrictive permissions first so neither the backup nor intermediate
+  # updates expose secrets if the upstream file is readable by other users.
+  chmod 600 "$ENV_FILE"
   cp -a "$ENV_FILE" "${ENV_FILE}.backup.$(date +%Y%m%d-%H%M%S)"
 
   # These are the expected variables used by this deployment configuration.
